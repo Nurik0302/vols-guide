@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ВОЛС.guide — автономный учебный справочник по оптоволоконным сетям и телекоммуникациям.">
+  <title>ВОЛС.guide — справочник новичка</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="ВОЛС.guide, на главную"><span class="brand-mark">⌁</span><span>ВОЛС<span class="accent">.guide</span></span></a>
+      <nav aria-label="Основная навигация"><a href="#chapters">Главы</a><a href="#generator">Генератор ТУ</a><a href="#quiz">Мини-тест</a></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow">Автономный справочник · без сервера</p><h1 id="hero-title">Оптика становится понятной</h1><p class="lead">ВОЛС.guide помогает начинающим монтажникам, инженерам и студентам уверенно пройти путь от волокна до диагностики линии.</p><div class="hero-actions"><a class="btn primary" href="#chapters">Начать обучение</a><a class="btn secondary" href="#generator">Сформировать ТУ</a></div><div class="audience"><strong>Для кого:</strong> новые монтажники ВОЛС, специалисты связи без практики и студенты профильных направлений.</div></div>
+      <div class="network-card"><div class="network-label">Путь сигнала</div><svg class="network-svg" viewBox="0 0 620 230" role="img" aria-label="Схема: узел оператора OLT, сплиттер, оптический кабель и абонентские ONT"><defs><linearGradient id="fiber" x1="0" x2="1"><stop stop-color="#16b7ad"/><stop offset="1" stop-color="#7bd66f"/></linearGradient></defs><path d="M120 112 H250 M310 112 H490 M280 112 V55 M280 112 V169" stroke="url(#fiber)" stroke-width="6" fill="none" stroke-linecap="round"/><g class="node"><rect x="22" y="72" width="98" height="80" rx="14"/><text x="71" y="105">OLT</text><small x="71" y="127">узел оператора</small></g><g class="node"><circle cx="280" cy="112" r="30"/><text x="280" y="118">1:N</text></g><g class="node"><rect x="490" y="72" width="98" height="80" rx="14"/><text x="539" y="105">ONT</text><small x="539" y="127">абонент</small></g><g class="node mini"><rect x="232" y="20" width="96" height="35" rx="10"/><text x="280" y="43">дом / офис</text><rect x="232" y="169" width="96" height="35" rx="10"/><text x="280" y="192">частный дом</text></g><circle cx="166" cy="112" r="4" fill="#f3c969"/><circle cx="420" cy="112" r="4" fill="#f3c969"/></svg><div class="legend"><span><i class="dot teal"></i>оптическая трасса</span><span><i class="dot yellow"></i>точка контроля</span></div></div>
+    </section>
+
+    <section class="quick wrap" aria-labelledby="quick-title"><div><p class="eyebrow">Маршрут на 30 минут</p><h2 id="quick-title">Быстрый старт новичка</h2></div><ol class="steps"><li><b>01</b><span>Разберитесь в волокне и затухании</span></li><li><b>02</b><span>Сравните GPON, FTTH и FTTB</span></li><li><b>03</b><span>Освойте сварку и измерения</span></li><li><b>04</b><span>Потренируйтесь на мини-тесте</span></li></ol></section>
+
+    <section id="chapters" class="wrap section" aria-labelledby="chapters-title"><div class="section-heading"><div><p class="eyebrow">Учебные главы</p><h2 id="chapters-title">Выберите тему</h2></div><div class="search"><label for="searchInput">Поиск по справочнику</label><div class="search-box"><input id="searchInput" type="search" placeholder="Например, GPON или OTDR" autocomplete="off"><button id="clearSearch" type="button" aria-label="Очистить поиск">×</button></div><output id="searchCount" aria-live="polite"></output></div></div><div id="chapterCards" class="card-grid"></div><div id="chapterArticles" class="articles"></div></section>
+
+    <section id="generator" class="wrap section generator" aria-labelledby="generator-title"><div class="section-heading"><div><p class="eyebrow">Практический инструмент</p><h2 id="generator-title">Черновик технических условий</h2><p class="muted">Заполните поля — текст формируется прямо в браузере и не отправляется в сеть.</p></div></div><form id="tuForm" class="tu-form"><label>Тип объекта<select name="object"><option>Квартира</option><option>Частный дом</option><option>Офис</option><option>Многоквартирный дом</option></select></label><label>Способ подключения<select name="method"><option>FTTH (оптика до помещения)</option><option>FTTB (оптика до здания)</option><option>ETTH (Ethernet до абонента)</option></select></label><label>Точка присоединения ОРШ/ККС<input name="point" value="ОРШ №1, ул. Центральная, 10"></label><label>Тип кабеля<select name="cable"><option>G.657.A2, 1–4 волокна, drop</option><option>G.652.D, магистральный</option><option>Самонесущий ADSS</option></select></label><label class="full">Дополнительные особенности<textarea name="notes" rows="3" placeholder="Например: ввод через гильзу, ночные работы..."></textarea></label><div class="form-actions"><button class="btn primary" type="submit">Сформировать текст</button><button class="btn secondary" type="button" id="copyTu">Копировать результат</button></div></form><div class="result-wrap"><h3>Результат</h3><pre id="tuResult" tabindex="0">Заполните форму и нажмите «Сформировать текст».</pre><p class="warning">Учебный черновик: окончательные решения проверяются проектировщиком, по проекту и паспорту конкретной модели.</p></div></section>
+
+    <section id="quiz" class="wrap section" aria-labelledby="quiz-title"><div class="section-heading"><div><p class="eyebrow">Самопроверка</p><h2 id="quiz-title">Мини-тест</h2></div><div id="quizScore" class="score" aria-live="polite"></div></div><form id="quizForm" class="quiz-form"></form><button id="checkQuiz" class="btn primary" type="button">Проверить ответы</button></section>
+
+    <section id="sources" class="wrap section sources" aria-labelledby="sources-title"><p class="eyebrow">Нормативная база</p><h2 id="sources-title">Источники</h2><p class="muted">Ссылки открываются в новой вкладке и не нужны для работы справочника.</p><div id="sourcesList" class="source-list"></div></section>
+  </main>
+  <footer><div class="wrap"><span>ВОЛС.guide · учебный проект</span><a href="#top">Наверх ↑</a></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
